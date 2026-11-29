@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F5EFE3">
+  <title>Barzo</title>
+
+  <!-- Acá se conecta el archivo de estilos -->
+  <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+  <!-- Animación de entrada: se muestra un segundo y se va sola -->
+  <div id="splash"><div class="logo">Barzo<span class="raya"></span></div></div>
+
+  <!-- Cartel de demo, siempre arriba -->
+  <div class="demo" id="cartel-demo">DEMO · el pago es simulado, no se cobra nada</div>
+
+  <!-- ===== PANTALLA 1: CARTA ===== -->
+  <div class="pantalla activa" id="pantalla-carta">
+    <header>
+      <h1>Barzo</h1>
+      <span class="mesa" id="mesa"></span>
+    </header>
+    <div class="cats" id="cats"></div>
+    <div id="carta"></div>
+  </div>
+
+  <div class="barra-fija" id="barra-pedido">
+    <div class="contenido">
+      <div>
+        <div class="chico" id="resumen">Todavía no pediste nada</div>
+        <div class="grande" id="total">$0</div>
+      </div>
+      <button id="btn-pagar" onclick="tocarPagar()">Pagar</button>
+    </div>
+  </div>
+
+  <!-- ===== PROMO (cartel que sube desde abajo) ===== -->
+  <div id="promo">
+    <div class="hoja">
+      <img src="img/hero.jpg" alt="IPA">
+      <h3>¿Sumás una 2ª IPA con 20% off?</h3>
+      <p>Pedila ahora y te la traen junto con la primera, bien fría.</p>
+      <button class="ancho" onclick="aceptarPromo()">Sí, sumar por $3.600</button>
+      <button class="ancho texto" onclick="rechazarPromo()">No, gracias</button>
+    </div>
+  </div>
+
+  <!-- ===== PANTALLA 2: TU PEDIDO Y ¿CÓMO PAGÁS? ===== -->
+  <div class="pantalla" id="pantalla-pago">
+    <header><h1>Tu pedido</h1><span class="mesa" id="mesa2"></span></header>
+    <div class="lista" id="lista-pedido"></div>
+    <h5>¿Cómo pagás?</h5>
+    <div id="opciones"></div>
+    <p class="nota">El descuento por efectivo o transferencia lo configura cada bar (acá, 10% de ejemplo).</p>
+    <p class="error" id="error-envio"></p>
+    <button class="ancho texto" onclick="mostrar('pantalla-carta')">← Volver a la carta</button>
+  </div>
+
+  <div class="barra-fija" id="barra-pago">
+    <div class="contenido">
+      <div>
+        <div class="chico">Total</div>
+        <div class="grande" id="total-pago">$0</div>
+      </div>
+      <button id="btn-confirmar" onclick="confirmarPago()">Enviar pedido</button>
+    </div>
+  </div>
+
+  <!-- ===== PANTALLA 3: PAGO SIMULADO ===== -->
+  <div class="pantalla" id="pantalla-mp">
+    <header><h1>Pagar</h1><span class="sello">SIMULADO</span></header>
+    <div class="caja-pago">
+      <div>Pago con Mercado Pago</div>
+      <div class="monto" id="monto-mp">$0</div>
+      <div class="suave" style="margin-bottom:16px">Barzo · <span id="mesa3"></span></div>
+      <button class="ancho" id="btn-mp" onclick="pagarSimulado()">Pagar</button>
+    </div>
+    <p class="nota" style="text-align:center">En la versión real, acá se abre la app de pago. En la demo no se cobra nada.</p>
+    <p class="error" id="error-mp" style="text-align:center"></p>
+    <button class="ancho texto" onclick="mostrar('pantalla-pago')">← Cambiar forma de pago</button>
+  </div>
+
+  <!-- ===== PANTALLA 4: PEDIDO ENVIADO ===== -->
+  <div class="pantalla centro" id="pantalla-listo">
+    <div class="ok" id="icono-listo">✓</div>
+    <h1 style="font-size:26px" id="titulo-listo">¡Pedido enviado!</h1>
+    <p id="texto-listo" class="suave"></p>
+    <div class="estado-pedido" id="estado-pedido">En preparación</div>
+    <button class="ancho" onclick="otraRonda()">Pedir otra ronda</button>
+  </div>
+
+  <!-- Supabase (la nube). Si no hay internet, la demo sigue en modo local -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="realtime.js"></script>
+  <!-- Acá se conecta el archivo de JavaScript (va al final) -->
+  <script src="app.js"></script>
+</body>
+</html>

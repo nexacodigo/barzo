@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1A1714">
+  <title>Barzo · Barra</title>
+  <link rel="stylesheet" href="barra.css">
+</head>
+
+<body>
+  <div class="tablero">
+    <header>
+      <h1>Barzo · Barra</h1>
+      <div class="derecha">
+        <span class="cola" id="cola">Sin pedidos en cola</span>
+        <span class="estado" id="estado"><i></i><b id="estado-texto">Conectando…</b></span>
+      </div>
+    </header>
+
+    <!-- Aviso para activar sonido (los navegadores exigen un toque primero) -->
+    <button class="aviso-sonido" id="aviso-sonido" onclick="activarSonido()">Tocá acá una vez para activar el sonido y mantener la pantalla encendida</button>
+
+    <!-- Acá aparecen los pedidos -->
+    <main id="tickets"></main>
+
+    <!-- Herramientas para probar (escondidas para que la pantalla se vea limpia) -->
+    <footer>
+      <button class="herramienta" id="btn-herramientas" onclick="alternarHerramientas()">Herramientas de prueba</button>
+      <div class="caja-herramientas" id="herramientas">
+        <button onclick="simularPedido()">Simular pedido</button>
+        <button onclick="cargarEjemplos()">Cargar ejemplos</button>
+        <button id="btn-borrar" onclick="borrarPruebas()">Borrar pruebas</button>
+        <button id="btn-sonido" onclick="alternarSonido()">Sonido: sí</button>
+        <button onclick="pantallaCompleta()">Pantalla completa</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="realtime.js"></script>
+  <script src="barra.js"></script>
+</body>
+</html>

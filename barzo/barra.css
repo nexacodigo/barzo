@@ -1,0 +1,62 @@
+/* =====================================================================
+   barra.css  —  el aspecto de la TABLET de la barra (oscura)
+   ===================================================================== */
+:root {
+  --carbon: #1A1714;      /* fondo */
+  --ticket: #26211C;      /* tarjeta de cada pedido */
+  --linea: #3A332B;
+  --espuma: #F5EFE3;      /* texto principal */
+  --apagado: #B9AF9F;
+  --meta: #D8CFBF;
+  --ambar: #E8A33D;       /* pedidos nuevos / cobrar */
+  --lupulo: #8FA859;      /* pagado / listo */
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+button { touch-action: manipulation; }
+body { margin: 0; background: var(--carbon); color: var(--espuma); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; min-height: 100vh; }
+.tablero { max-width: 1100px; margin: 0 auto; padding: 22px 22px 90px; }
+
+header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
+h1 { margin: 0; font-size: 28px; letter-spacing: -0.01em; }
+.derecha { display: flex; align-items: center; gap: 16px; }
+.cola { font-size: 15px; color: var(--apagado); }
+
+/* Indicador de conexión */
+.estado { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--apagado); border: 1px solid var(--linea); border-radius: 99px; padding: 4px 12px; }
+.estado i { width: 9px; height: 9px; border-radius: 50%; background: var(--apagado); }
+.estado.bien i { background: var(--lupulo); }
+.estado.aviso i { background: var(--ambar); }
+.estado.mal i { background: #E58A7A; }
+.estado b { font-weight: 600; }
+
+/* Aviso de sonido */
+.aviso-sonido { display: block; width: 100%; margin-bottom: 16px; background: none; border: 1.5px dashed var(--ambar); color: var(--ambar); border-radius: 12px; padding: 12px; font: inherit; font-weight: 600; cursor: pointer; }
+.aviso-sonido.oculto { display: none; }
+
+/* Lista de pedidos: 1 columna en pantallas angostas, 2 en tablet apaisada */
+#tickets { display: grid; grid-template-columns: repeat(auto-fill, minmax(440px, 1fr)); gap: 12px; align-items: start; }
+@media (max-width: 520px) { #tickets { grid-template-columns: 1fr; } }
+
+.t { background: var(--ticket); border: 1px solid var(--linea); border-radius: 16px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+.t.nuevo { border: 2px solid var(--ambar); padding: 13px 15px; animation: entrar .45s ease-out; }
+.t h5 { margin: 0 0 4px; font-size: 20px; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.t .items { font-size: 16px; color: var(--meta); }
+.t .meta { font-size: 13px; color: var(--apagado); margin-top: 4px; }
+.t .meta b { color: var(--ambar); }
+.tg { background: var(--ambar); color: var(--carbon); font-size: 11px; font-weight: 700; border-radius: 6px; padding: 2px 8px; letter-spacing: .02em; }
+.tg.v { background: var(--lupulo); }
+.listo { background: var(--lupulo); color: var(--carbon); font: inherit; font-weight: 700; font-size: 16px; border: none; border-radius: 12px; padding: 0 22px; min-height: 52px; min-width: 96px; cursor: pointer; }
+.listo:active { transform: scale(.96); }
+.listo:disabled { opacity: .5; }
+@keyframes entrar { from { transform: translateY(-10px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.vacio { grid-column: 1 / -1; text-align: center; color: var(--apagado); padding: 70px 10px; font-size: 18px; border: 1.5px dashed var(--linea); border-radius: 16px; }
+
+/* Herramientas de prueba (discretas, abajo) */
+footer { margin-top: 28px; }
+.herramienta { background: none; border: none; color: #7d7365; font: inherit; font-size: 13px; cursor: pointer; padding: 8px 0; }
+.caja-herramientas { display: none; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.caja-herramientas.abierta { display: flex; }
+.caja-herramientas button { background: #26211C; color: var(--espuma); border: 1px solid var(--linea); border-radius: 10px; font: inherit; font-size: 14px; font-weight: 600; padding: 10px 14px; min-height: 44px; cursor: pointer; }
+.caja-herramientas button.peligro { border-color: #E58A7A; color: #E58A7A; }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .01s !important; } }

@@ -1,0 +1,109 @@
+/* =====================================================================
+   estilos.css  —  el aspecto del CELULAR del cliente (claro, tono hueso)
+   ===================================================================== */
+
+/* ---------- COLORES (variables: se cambian acá y cambia en todos lados) ---------- */
+:root {
+  --hueso: #F5EFE3;
+  --tarjeta: #FBF7EE;
+  --carbon: #1A1714;
+  --suave: #6B6258;
+  --ambar: #E8A33D;
+  --lupulo: #8FA859;
+  --borde: #E2D9C7;
+  --rojo: #B5432F;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+button, .opcion, .chip { touch-action: manipulation; }
+body { margin: 0; background: var(--hueso); color: var(--carbon); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.suave { color: var(--suave); }
+
+/* ---------- Cartel de DEMO (se queda pegado arriba) ---------- */
+.demo { position: sticky; top: 0; z-index: 5; background: var(--ambar); text-align: center; font-size: 12px; font-weight: 700; padding: 4px 8px; }
+
+/* ---------- Pantallas: una sola visible a la vez ---------- */
+.pantalla { display: none; max-width: 480px; margin: 0 auto; padding: 20px 16px 130px; }
+.pantalla.activa { display: block; }
+.centro { text-align: center; }
+
+header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+h1 { margin: 0; font-size: 32px; letter-spacing: -0.02em; }
+h2 { margin: 0 0 2px; font-size: 18px; }
+h5 { margin: 18px 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--suave); }
+.mesa { color: var(--suave); font-weight: 600; }
+.nota { font-size: 12px; color: var(--suave); margin: 10px 0 14px; }
+.error { color: var(--rojo); font-size: 14px; font-weight: 600; margin: 0 0 10px; min-height: 0; }
+.error:empty { display: none; }
+
+/* ---------- Botones ---------- */
+button { font: inherit; font-weight: 700; border: none; border-radius: 10px; background: var(--ambar); color: var(--carbon); padding: 10px 16px; min-height: 44px; cursor: pointer; }
+button:active { transform: scale(0.97); }
+button:disabled { opacity: 0.6; cursor: default; }
+.ancho { width: 100%; padding: 14px; font-size: 16px; margin-bottom: 8px; }
+.texto { background: none; color: var(--suave); }
+
+/* ---------- Categorías (chips) ---------- */
+.cats { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 12px; margin: 0 -16px; padding-left: 16px; padding-right: 16px; scrollbar-width: none; }
+.cats::-webkit-scrollbar { display: none; }
+.chip { flex: none; background: var(--tarjeta); border: 1px solid var(--borde); color: var(--carbon); border-radius: 99px; padding: 6px 14px; min-height: 36px; font-size: 14px; }
+.chip.on { background: var(--carbon); border-color: var(--carbon); color: var(--hueso); }
+
+/* ---------- Tarjetas de la carta ---------- */
+.bebida { position: relative; background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 16px; margin-bottom: 14px; overflow: hidden; }
+.bebida img { width: 100%; height: 150px; object-fit: cover; display: block; background: var(--borde); }
+.bebida .info { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; }
+.bebida p { margin: 0; font-size: 14px; color: var(--suave); }
+.precio { font-weight: 700; margin-top: 6px; }
+.insignia { position: absolute; top: 10px; left: 10px; background: var(--carbon); color: var(--hueso); font-size: 12px; font-weight: 700; border-radius: 99px; padding: 3px 10px; display: none; }
+.insignia.visible { display: block; }
+
+/* ---------- Barra de abajo (carbón, pegada al borde) ---------- */
+.barra-fija { display: none; position: fixed; left: 0; right: 0; bottom: 0; background: var(--carbon); color: var(--hueso); padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); z-index: 4; }
+.barra-fija .contenido { max-width: 480px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.barra-fija .chico { font-size: 13px; }
+.barra-fija .grande { font-size: 22px; font-weight: 700; }
+
+/* ---------- Promo (cartel que sube desde abajo) ---------- */
+#promo { display: none; position: fixed; inset: 0; background: rgba(26,23,20,.55); z-index: 10; }
+#promo.visible { display: block; }
+#promo .hoja { position: absolute; left: 0; right: 0; bottom: 0; max-width: 480px; margin: 0 auto; background: var(--hueso); border-radius: 24px 24px 0 0; padding: 18px 18px calc(18px + env(safe-area-inset-bottom)); animation: subir .25s ease-out; }
+#promo img { width: 100%; height: 130px; object-fit: cover; border-radius: 14px; display: block; }
+#promo h3 { margin: 12px 0 4px; font-size: 20px; line-height: 1.2; }
+#promo p { margin: 0 0 14px; color: var(--suave); }
+@keyframes subir { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ---------- Tu pedido (lista con tachito) ---------- */
+.lista { margin: 4px 0 6px; }
+.fila { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--borde); }
+.fila .nombre { flex: 1; }
+.fila .importe { font-weight: 600; }
+.tacho { background: none; border: 1px solid var(--borde); padding: 0; width: 40px; min-height: 40px; display: flex; align-items: center; justify-content: center; color: var(--suave); border-radius: 10px; }
+.tacho svg { width: 20px; height: 20px; }
+
+/* ---------- Opciones de pago ---------- */
+.opcion { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--tarjeta); border: 1.5px solid var(--borde); border-radius: 14px; padding: 12px 14px; margin-bottom: 9px; cursor: pointer; }
+.opcion.elegida { border-color: var(--ambar); background: #FFF6E4; }
+.opcion b { display: block; font-size: 15px; }
+.opcion span { font-size: 12px; color: var(--suave); }
+.opcion em { font-style: normal; font-weight: 700; white-space: nowrap; }
+.opcion .descuento { display: inline-block; background: var(--lupulo); color: var(--carbon); font-size: 11px; font-weight: 700; border-radius: 6px; padding: 1px 7px; margin-left: 6px; }
+
+/* ---------- Pantalla de pago simulado (diseño propio, sin copiar a nadie) ---------- */
+.caja-pago { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 16px; padding: 18px; text-align: center; margin-bottom: 14px; }
+.caja-pago .monto { font-size: 36px; font-weight: 800; margin: 8px 0; }
+.sello { display: inline-block; border: 2px dashed var(--suave); color: var(--suave); border-radius: 8px; font-size: 12px; font-weight: 700; padding: 3px 10px; }
+
+/* ---------- Pedido enviado ---------- */
+.ok { width: 72px; height: 72px; border-radius: 50%; background: var(--lupulo); display: flex; align-items: center; justify-content: center; font-size: 38px; margin: 30px auto 12px; animation: pop .35s ease-out; }
+@keyframes pop { from { transform: scale(.5); opacity: 0; } to { transform: none; opacity: 1; } }
+.estado-pedido { display: inline-block; margin: 6px 0 22px; padding: 7px 16px; border-radius: 99px; background: #FFF6E4; border: 1.5px solid var(--ambar); font-weight: 700; font-size: 14px; }
+.estado-pedido.listo { background: var(--lupulo); border-color: var(--lupulo); }
+
+/* ---------- Animación de entrada ---------- */
+#splash { position: fixed; inset: 0; z-index: 50; background: var(--hueso); display: flex; align-items: center; justify-content: center; transition: opacity .45s ease; }
+#splash.fuera { opacity: 0; pointer-events: none; }
+#splash .logo { font-size: 54px; font-weight: 800; letter-spacing: -0.03em; animation: entrar .7s ease-out both; text-align: center; }
+#splash .raya { display: block; height: 5px; border-radius: 3px; background: var(--ambar); margin: 6px auto 0; width: 0; animation: crecer .8s .35s ease-out forwards; }
+@keyframes entrar { from { transform: translateY(14px) scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes crecer { to { width: 70%; } }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .01s !important; transition-duration: .01s !important; } }
